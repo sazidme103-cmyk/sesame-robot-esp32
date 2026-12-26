@@ -4,7 +4,7 @@
 > This repository documents my personal hardware and firmware adaptation of the **Dorian Sesame Robot** project. The original design and applicable source code belong to their respective creators. My modifications are documented separately below.
 
 - **Original Project**: [Dorian Sesame Robot](https://robotics.growbotics.ai/projects/hardware/sesame-robot) by Dorian Todd ([dorianborian/sesame-robot](https://github.com/dorianborian/sesame-robot))
-- **License**: Apache License 2.0 (see [LICENSE](LICENSE))
+- **License**: Apache License 2.0 (see [LICENSE](Sesame%20Robot/LICENSE))
 
 ---
 
@@ -28,8 +28,8 @@ The **Sesame Robot** is an open-source 8-DOF quadruped robot with an expressive 
 Only verified hardware and packaging changes are listed here (core movement algorithms, GPIO assignments, and gait sequences remain unchanged from the upstream `wroom-firmware`):
 
 1. **Standalone ESP32-WROOM-32E Sketch Packaging**:
-   - Extracted the upstream `wroom-firmware` files (`Sesame_Robot.ino`, `movement-sequences.h`, `captive-portal.h`, `face-bitmaps.h`) into a clean, standalone Arduino sketch folder (`Firmware/Sesame_Robot/`).
-2. **Discrete Power Distribution & Wiring** (see [Hardware/Wiring/circuit.png](Hardware/Wiring/circuit.png)):
+   - Extracted the upstream `wroom-firmware` files (`Sesame_Robot.ino`, `movement-sequences.h`, `captive-portal.h`, `face-bitmaps.h`) into a clean, standalone Arduino sketch folder (`Sesame Robot/Firmware/Sesame_Robot/`).
+2. **Discrete Power Distribution & Wiring** (see [Hardware/Wiring/circuit.png](Sesame%20Robot/Hardware/Wiring/circuit.png)):
    - Replaced the custom Distro Board V3.2 PCB with a **7.4V 1000mAh 2S LiPo**, an inline main switch, an **XL4015 buck converter** tuned to **5.0V**, and a **Veroboard/stripboard** with cut copper signal tracks for the 8 servo headers.
    - Wired the 128×64 I2C OLED to `GPIO 21` (SDA), `GPIO 22` (SCL), and `3.3V` with common ground.
 3. **Engineering Documentation**:
@@ -39,7 +39,7 @@ Only verified hardware and packaging changes are listed here (core movement algo
 
 ## 4. Hardware Components & Power Distribution
 
-See [Hardware/Components.md](Hardware/Components.md) for the full BOM:
+See [Hardware/Components.md](Sesame%20Robot/Hardware/Components.md) for the full BOM:
 - **ESP32-WROOM-32E** development board
 - **8 × MG90S** micro servos
 - **XL4015** DC-DC buck converter (tuned to **5.0V** output)
@@ -53,7 +53,7 @@ See [Hardware/Components.md](Hardware/Components.md) for the full BOM:
 
 ## 5. GPIO Pin Mapping
 
-Extracted directly from `Firmware/Sesame_Robot/Sesame_Robot.ino` (see [Hardware/Pin_Configuration.md](Hardware/Pin_Configuration.md)):
+Extracted directly from `Sesame Robot/Firmware/Sesame_Robot/Sesame_Robot.ino` (see [Hardware/Pin_Configuration.md](Sesame%20Robot/Hardware/Pin_Configuration.md)):
 
 | Function | Channel / Pin | ESP32-WROOM-32E GPIO |
 |---|---|---|
@@ -71,15 +71,15 @@ Extracted directly from `Firmware/Sesame_Robot/Sesame_Robot.ino` (see [Hardware/
 
 ## 6. Wiring Diagram & Robot Photos
 
-![Wiring Diagram](Hardware/Wiring/circuit.png)
+![Wiring Diagram](Sesame%20Robot/Hardware/Wiring/circuit.png)
 
-> **Robot Photographs (Placeholder)**: Physical build photos are not yet uploaded. Add photos to `Documentation/Images/` once assembly is photographed.
+> **Robot Photographs (Placeholder)**: Physical build photos are not yet uploaded. Add photos to [Documentation/Images/](Sesame%20Robot/Documentation/Images/README.md) once assembly is photographed.
 
 ---
 
 ## 7. Firmware Installation & Wi-Fi Control
 
-See [Documentation/Installation_Guide.md](Documentation/Installation_Guide.md) for full steps:
+See [Documentation/Installation_Guide.md](Sesame%20Robot/Documentation/Installation_Guide.md) for full steps:
 - **Board**: `ESP32 Dev Module` (Arduino ESP32 core `v2.0.0+`).
 - **Required Libraries**:
   - `ESP32Servo` (**v3.0.9** recommended)
@@ -98,11 +98,11 @@ See [Documentation/Installation_Guide.md](Documentation/Installation_Guide.md) f
 - **Future Improvements**:
   - Integrate an **MPU6050 IMU** for tilt sensing and active balance stabilization.
   - Add a dedicated 5V regulator/buck path for untethered ESP32 power.
-  - Upload physical robot build photographs to `Documentation/Images/`.
+  - Upload physical robot build photographs to `Sesame Robot/Documentation/Images/`.
 
 ---
 
 ## 9. Acknowledgements
 
 - Created from the open-source **[Dorian Sesame Robot](https://robotics.growbotics.ai/projects/hardware/sesame-robot)** by **Dorian Todd** (`dorianborian`), distributed under the **Apache License 2.0**.
-- See [References/Original_Project.md](References/Original_Project.md) for full upstream file attribution.
+- See [References/Original_Project.md](Sesame%20Robot/References/Original_Project.md) for full upstream file attribution.
